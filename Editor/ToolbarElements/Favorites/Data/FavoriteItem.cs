@@ -19,7 +19,12 @@
       {
             public FavoriteItemType itemType;
             public string guid;
+#if UNITY_6000_6_OR_NEWER
+            /// <summary> Raw EntityId of the scene object (EntityId.ToULong). </summary>
+            public ulong instanceID;
+#else
             public int instanceID;
+#endif
             public string scenePath;
             public string alias;
 
@@ -44,7 +49,9 @@
                         // This is a quick fix for now just to disable warnings in 6.4 that could be annoying
                         // No problem for now as InstanceID is still working but should not work on 6.5 and newer so...
                         // TODO: Convert to EntityID
-#if UNITY_6000_3_OR_NEWER
+#if UNITY_6000_6_OR_NEWER
+                        instanceID = EntityId.ToULong(go.GetEntityId());
+#elif UNITY_6000_3_OR_NEWER
                         #pragma warning disable CS0618
                         instanceID = go.GetInstanceID();
                         #pragma warning restore CS0618
@@ -63,7 +70,9 @@
                               return AssetDatabase.LoadAssetAtPath<Object>(AssetDatabase.GUIDToAssetPath(guid));
                         case FavoriteItemType.GameObject:
                               // TODO: Convert to EntityID
-#if UNITY_6000_3_OR_NEWER
+#if UNITY_6000_6_OR_NEWER
+                              return !IsSceneLoaded() ? null : EditorUtility.EntityIdToObject(EntityId.FromULong(instanceID));
+#elif UNITY_6000_3_OR_NEWER
                               #pragma warning disable CS0618
                               return !IsSceneLoaded() ? null : EditorUtility.EntityIdToObject(instanceID);
                               #pragma warning restore CS0618
