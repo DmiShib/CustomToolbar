@@ -1,7 +1,7 @@
 ﻿namespace CustomToolbar.Editor.ToolbarElements
 {
     using UnityEditor.Toolbars;
-    using Modules.Shared.Helpers;
+    using Modules.Shared.Utils.Helpers;
     using Modules.Shared.PlatformServices.Settings.ServiceProvider;
 
 

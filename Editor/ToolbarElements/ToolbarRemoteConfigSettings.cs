@@ -22,7 +22,7 @@
 
         protected override MainToolbarElement CreateElement()
         {
-            var settings = Modules.Shared.Editor.RemoteConfig.Settings.RemoteConfigEditorSettings.Instance;
+            var settings = Modules.Shared.Editor.Core.RemoteConfig.Settings.RemoteConfigEditorSettings.Instance;
 
             return CreateEnumDropdown(settings.Load, selected =>
             {

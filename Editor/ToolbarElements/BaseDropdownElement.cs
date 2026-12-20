@@ -5,7 +5,7 @@ namespace CustomToolbar.Editor.ToolbarElements
     using UnityEngine;
     using UnityEditor.Toolbars;
     using UnityEngine.UIElements;
-    using Modules.Shared.Helpers;
+    using Modules.Shared.Utils.Helpers;
 
 
     public abstract class BaseDropdownElement : BaseToolbarElement

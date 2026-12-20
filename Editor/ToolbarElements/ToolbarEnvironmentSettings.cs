@@ -1,8 +1,8 @@
 ﻿namespace CustomToolbar.Editor.ToolbarElements
 {
     using UnityEditor.Toolbars;
-    using Modules.Shared.Helpers;
-    using Modules.Shared.Environment;
+    using Modules.Shared.Utils.Helpers;
+    using Modules.Shared.Core.Environment;
 
 
     internal sealed class ToolbarEnvironmentSettings : BaseDropdownElement
