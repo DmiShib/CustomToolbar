@@ -25,6 +25,10 @@
         {
             var settings = HelperEditor.GetScriptableObject<EnvironmentSettings>();
 
+            // Новая игра без ассета настроек: пустая подпись вместо исключения при каждой компиляции.
+            if (settings == null)
+                return new MainToolbarLabel(new MainToolbarContent("-", Tooltip));
+
             return CreateEnumDropdown(settings.Environment, selected =>
             {
                 settings.SetEnvironment(selected, true);

@@ -24,6 +24,11 @@
         protected override MainToolbarElement CreateElement()
         {
             var settings = HelperEditor.GetScriptableObject<PlatformSettings>();
+
+            // Новая игра без ассета настроек: пустая подпись вместо исключения при каждой компиляции.
+            if (settings == null)
+                return new MainToolbarLabel(new MainToolbarContent("-", Tooltip));
+
             return CreateEnumDropdown(settings.StoreType, selected => settings.SetStore(selected, true));
         }
     }
