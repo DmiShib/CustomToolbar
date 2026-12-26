@@ -31,7 +31,7 @@
 
             return CreateEnumDropdown(settings.Environment, selected =>
             {
-                settings.SetEnvironment(selected, true);
+                settings.SetEnvironment(selected);
             });
         }
     }
